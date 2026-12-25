@@ -1,0 +1,21 @@
+{
+  "name": "The ghost who liked us",
+  "line": "Two people, one evening, and a third who will not go home.",
+  "age": "grown-ups",
+  "mood": "midnight",
+  "portrait": "ghost",
+  "minutes": 45,
+  "story": "Good evening. My name is Edmund and I have haunted this home since 1874. You two are the first people here who talk to each other at dinner, and I have grown fond of it. So I have hidden a small present. I would simply give it to you, but my hands go through things. Three locks. Take your time. I have plenty.",
+  "ending": "You did it, together, and with only a little arguing. Here is my present: this evening is now officially yours. No dishes, no phones, one slow dance in the living room. I will look the other way. I will hum the music, too. Yours, for ever and rather literally, Edmund.",
+  "locks": [
+    { "id": "diary", "name": "Edmund's diary", "code": "5271", "opens": "Dear diary. They burned the pasta again, and laughed for ten minutes. I like them." },
+    { "id": "piano", "name": "The silent piano", "code": "WALTZ", "opens": "One key goes down by itself. Then another. He has been practising." },
+    { "id": "heart", "name": "The heart-shaped box", "code": "DANCE", "opens": "The lid opens slowly, because somebody wants it to be dramatic." }
+  ],
+  "clues": [
+    { "name": "Edmund looks in the mirror", "puzzle": "mirror", "lock": "diary", "place": "next to your favourite photo", "says": "I see nobody", "story": "He tries every evening. It is not going well." },
+    { "name": "Sheet music", "puzzle": "wheel", "lock": "piano", "place": "between two records or books", "tool_in": "diary", "says": "play it slowly", "story": "The notes make no sense. Something from the diary may help." },
+    { "name": "How ghosts walk home", "puzzle": "maze", "lock": "heart", "gives": "DAN", "in": "diary", "place": "under one of the dinner plates", "things": ["ghost", "cup"], "story": "Straight through the wall is faster, but he wants to be fair." },
+    { "name": "A letter in two halves", "puzzle": "fold", "lock": "heart", "gives": "CE", "in": "piano", "story": "Two halves. It is not a subtle ghost." }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Dana may not leave",
+  "line": "Dana has a new job. The office has other plans.",
+  "age": "grown-ups",
+  "mood": "office",
+  "portrait": "plant",
+  "story": "Today is Dana's last day. It would be a shame if somebody had locked up the goodbye card, the cake money and the only working stapler. Management regrets to inform you that nobody remembers the codes. Meeting rooms are booked. Coffee is low. The plant saw everything and is not talking.",
+  "ending": "Inside is a card signed by everyone, including three people nobody knows. Dana is officially released, on one condition: the plant goes too. It has been in every meeting since 2016 and it deserves some sun. Goodbye, Dana. We will never work out the printer without you.",
+  "locks": [
+    { "id": "inbox", "name": "The unread inbox", "code": "9417", "opens": "9999 messages. One of them matters. It is about lunch." },
+    { "id": "printer", "name": "The printer nobody fixes", "code": "TONER", "opens": "It prints! It has printed something from 2019, but it prints." },
+    { "id": "meeting", "name": "The meeting with no end", "code": "26835", "opens": "It could have been an email. Here is the email." },
+    { "id": "card", "name": "The goodbye card", "code": "PENCIL", "opens": "Everybody hold hands. Not you, Greg." }
+  ],
+  "clues": [
+    { "name": "Tidy desk policy", "puzzle": "count", "lock": "inbox", "place": "under a keyboard", "things": ["cup", "plant", "book", "banana"], "story": "Facilities counted everything on Dana's desk. It took a week." },
+    { "name": "Paper jam", "puzzle": "fold", "lock": "printer", "place": "in the middle of a pile of old printouts", "story": "Error 41: paper is confused. Please help it." },
+    { "name": "Minutes of the meeting", "puzzle": "maze", "lock": "meeting", "in": "inbox", "gives": "268", "things": ["cup", "banana"], "story": "We went through everything. Then we went through it again." },
+    { "name": "The seating plan", "puzzle": "window", "lock": "meeting", "gives": "35", "place": "behind a whiteboard", "tool_in": "printer", "story": "Nobody sits where they should. The printer knows who does." },
+    { "name": "Strictly confidential", "puzzle": "symbols", "lock": "card", "gives": "PEN", "in": "meeting", "says": "dana is the best", "story": "Written by somebody from legal, who asked not to be named." },
+    { "name": "Shredded by mistake", "puzzle": "pieces", "lock": "card", "gives": "CIL", "in": "meeting", "story": "Greg says he thought it was the toaster." }
+  ]
+}

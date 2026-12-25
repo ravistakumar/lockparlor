@@ -1,0 +1,15 @@
+{
+  "name": "lockparlor",
+  "version": "0.1.0",
+  "description": "Ask any AI for an escape room in your own home, printed and proven solvable.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Subedi",
+  "bin": { "lockparlor": "bin/lockparlor.mjs" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "examples", "skills", "lockparlor.html"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/puzzles.test.mjs test/prove.test.mjs test/seal.test.mjs test/tools.test.mjs"
+  }
+}

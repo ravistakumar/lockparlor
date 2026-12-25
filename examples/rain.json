@@ -1,0 +1,24 @@
+{
+  "name": "The captain under the sofa",
+  "line": "It rains. It has rained since lunch. Then the sofa coughs.",
+  "age": "family",
+  "mood": "seaside",
+  "portrait": "duck",
+  "story": "A very small voice comes from under the sofa. It is Captain Quack, terror of the bathtub. His ship sank in a puddle, his treasure is locked away, and his crew has gone home because of the weather. He will share the treasure with anyone who can open five locks. He may be lying about the sharing.",
+  "ending": "The treasure is real! It is one gold button, a dried pea and the best map in the world. It shows this very room, with a big cross where you are standing. The captain salutes. You are the crew now. It has stopped raining, probably.",
+  "locks": [
+    { "id": "bottle", "name": "The message bottle", "code": "4296", "opens": "Pop! Out comes a puff of sea air and a sheet of very odd signs." },
+    { "id": "drawer", "name": "The parrot's drawer", "code": "SOCK", "opens": "The parrot is not here. He left a note: gone to buy an umbrella." },
+    { "id": "barrel", "name": "The pickle barrel", "code": "618", "opens": "There are no pickles left. The captain looks at the ceiling and whistles." },
+    { "id": "map", "name": "The map case", "code": "ANCHOR", "opens": "The map is upside down. So is the captain." },
+    { "id": "chest", "name": "The treasure chest", "code": "SPLASH", "opens": "The lid creaks. Something in there is shining." }
+  ],
+  "clues": [
+    { "name": "The view from the ship", "puzzle": "count", "lock": "bottle", "place": "under the rug", "things": ["fish", "boat", "duck", "umbrella"], "story": "Drawn by the captain, who gets seasick in puddles." },
+    { "name": "Laundry day", "puzzle": "fold", "lock": "drawer", "place": "inside a clean pair of socks", "story": "Pirates always fold. Nobody talks about it." },
+    { "name": "Letter from the crew", "puzzle": "symbols", "lock": "map", "in": "bottle", "tool_in": "drawer", "says": "we want biscuits", "story": "They wrote it in secret signs, so the captain could pretend he had not seen it." },
+    { "name": "Swimming lesson", "puzzle": "maze", "lock": "barrel", "place": "behind a picture book", "things": ["duck", "boat"], "story": "The captain says he took the short way. There is no short way." },
+    { "name": "The dry half", "puzzle": "pieces", "lock": "chest", "gives": "SPL", "in": "barrel", "story": "A wave got it. A small wave. All right, a glass of water." },
+    { "name": "The wet half", "puzzle": "mirror", "lock": "chest", "gives": "ASH", "in": "map", "place": "inside a rain boot", "says": "not a real map", "story": "The captain wrote this while looking at himself." }
+  ]
+}

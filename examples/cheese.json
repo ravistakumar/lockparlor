@@ -1,0 +1,23 @@
+{
+  "name": "Who stole the cheese?",
+  "line": "Four flatmates. One empty shelf. Somebody smells of cheddar.",
+  "age": "grown-ups",
+  "mood": "wine",
+  "portrait": "cheese",
+  "story": "Last night there was a whole wheel of cheddar in this flat. This morning there are three crumbs and a very bad feeling. The thief was careless and left papers everywhere. Open all four locks, find out who did it, and do it before breakfast, because there is only toast now.",
+  "ending": "The last envelope holds a photo: it is Kevin. Kevin is the mouse behind the bookshelf. He has eaten better than all of you this month, he pays no rent, and he would like crackers next time. Case closed. Order a pizza.",
+  "locks": [
+    { "id": "lunchbox", "name": "The suspicious lunchbox", "code": "3825", "opens": "Inside the lunchbox: no lunch. Only a receipt for forty crackers, and a card full of little windows." },
+    { "id": "rota", "name": "The cleaning rota", "code": "BROOM", "opens": "Nobody has cleaned since March. But somebody has been sweeping up crumbs at night, and that is even more suspicious." },
+    { "id": "alibi", "name": "The box of alibis", "code": "7164", "opens": "Four alibis. Three are boring. The fourth is written in very, very small handwriting." },
+    { "id": "vault", "name": "The cheese vault", "code": "NIBBLE", "opens": "The vault swings open. It smells wonderful." }
+  ],
+  "clues": [
+    { "name": "Photo of the crime", "puzzle": "count", "lock": "lunchbox", "place": "under a sofa cushion", "things": ["cheese", "mouse", "sock", "cup"], "story": "Taken at 2:14 in the morning by a cat with a phone." },
+    { "name": "Note on the mirror", "puzzle": "mirror", "lock": "rota", "gives": "BR", "place": "between two books", "says": "it was not me", "story": "An honest person would have written this the right way round." },
+    { "name": "Torn-up rota", "puzzle": "pieces", "lock": "rota", "gives": "OOM", "in": "lunchbox", "story": "Somebody did not want us to see whose turn it was." },
+    { "name": "Number soup", "puzzle": "window", "lock": "alibi", "place": "inside a cooking book", "tool_in": "lunchbox", "story": "Too many numbers. The lunchbox knows which ones matter." },
+    { "name": "A very small letter", "puzzle": "wheel", "lock": "vault", "gives": "NIB", "in": "alibi", "tool_in": "rota", "says": "I regret nothing", "story": "Written with a whisker dipped in ink." },
+    { "name": "Way through the walls", "puzzle": "maze", "lock": "vault", "gives": "BLE", "in": "alibi", "things": ["mouse", "cheese"], "story": "The thief walks this way every night. So must you." }
+  ]
+}

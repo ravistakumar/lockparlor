@@ -1,0 +1,20 @@
+{
+  "name": "The dragon forgot the cake",
+  "line": "It is Mila's birthday, and Smoky has locked away the party.",
+  "age": "kids",
+  "mood": "candy",
+  "portrait": "cake",
+  "story": "Oh no! Smoky the little dragon wanted to help with the birthday. He put the cake somewhere safe. Then he locked it up. Then he forgot everything! He only remembers that he hid some papers in this room. Can you find them and open his three locks?",
+  "ending": "Hooray! You found the party! Smoky is so happy that he hiccups a tiny cloud of glitter. He is very sorry, and he would love a small piece of cake. A big one is fine too. Happy birthday, Mila!",
+  "locks": [
+    { "id": "nest", "name": "Smoky's nest", "code": "352", "opens": "The nest is open! Smoky left you something in here, and it is a bit crumbly." },
+    { "id": "toybox", "name": "The giggling toy box", "code": "FUN", "opens": "Hee hee hee! The toy box was only ticklish." },
+    { "id": "party", "name": "The party door", "code": "ROAR", "opens": "The door goes POP, and it smells like candles and sugar." }
+  ],
+  "clues": [
+    { "name": "Smoky's holiday photo", "puzzle": "count", "lock": "nest", "place": "under a pillow", "things": ["balloon", "duck", "cat"], "story": "Smoky says: count them quickly, before the ducks move!" },
+    { "name": "Broken picture", "puzzle": "pieces", "lock": "toybox", "in": "nest", "story": "Smoky sat on it. Can you put it back together?" },
+    { "name": "The duck's walk", "puzzle": "maze", "lock": "party", "gives": "RO", "place": "behind a curtain", "things": ["duck", "cake"], "story": "Help the duck walk to the cake." },
+    { "name": "Folded secret", "puzzle": "fold", "lock": "party", "gives": "AR", "in": "toybox", "story": "The ends want to give each other a kiss." }
+  ]
+}
