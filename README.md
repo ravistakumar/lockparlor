@@ -2,6 +2,8 @@
 
 **Ask any AI for an escape room in your own home, printed and proven solvable.**
 
+**[Open lockparlor](https://ravistakumar.github.io/lockparlor/)** on your phone or computer. Nothing to install, no account.
+
 ![A brass padlock turns to 3825 and pops open. Then a board of clues and locks lights up in order until the last lock opens](docs/demo.gif)
 
 Your AI writes the story, the locks and the hiding places. lockparlor makes the puzzles, so they are always correct. Then it plays the whole game itself, from the first paper to the last lock, before you print a single page.
@@ -10,13 +12,13 @@ A birthday where the dragon forgot the cake. A flat where somebody ate the chedd
 
 ## Make one
 
-1. Open [`lockparlor.html`](lockparlor.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open lockparlor](https://ravistakumar.github.io/lockparlor/).
 2. Say who plays, what happened and what your home is like, then press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back. If the game can't be won, the page says why and writes the fix request for you.
 4. Press **Print the game**, on one side of the paper only. Get scissors and tape. Cut, fill the envelopes, hide the papers. The first sheet tells you what goes where, without giving away a code.
 5. Open the lock screen on a phone or laptop, give it to the players, and look innocent.
 
-lockparlor itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+The whole app is one file, so you can also keep it: open [`lockparlor.html`](lockparlor.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. lockparlor itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
 ![The board with the proof: every clue in small, tied to the lock it opens](docs/page.png)
 
@@ -56,6 +58,7 @@ lockparlor also runs as a command, as an MCP server for apps such as Claude Desk
 - **How long does it take?** The page gives an estimate, from 15 minutes to well over an hour. It is a guess based on the puzzles and the age of the players, and your aunt may be faster.
 - **How old should players be?** The setting "kids" is for 6 to 9, with bigger, easier puzzles and no decoder wheel. They need to know their letters.
 - **Which languages?** Stories can be in any language. The puzzles use the letters A to Z and the numbers 0 to 9.
+- **How sure is it?** The page solves every game from its own papers before it shows it to you. No family has played a printed one yet. If yours goes wrong, please [open an issue](https://github.com/ravistakumar/lockparlor/issues) with a photo.
 
 ## Licence
 
