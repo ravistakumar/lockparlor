@@ -4,15 +4,17 @@
 
 **[Open lockparlor](https://ravistakumar.github.io/lockparlor/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into lockparlor, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a board of clues and locks solves itself until the last lock opens. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+[![A maze is solved, a brass lock springs open and a message comes out: Your present is in the washing machine, Dad. Then someone presses Lock a message, says it is for Maya from Dad, writes that message, keeps the maze and adds a question about their dog. They press Send it, and a friend opens the link, answers the question and draws a way through the maze while the wheels of the lock turn along, until the message is out. Then someone asks an AI for a birthday game with dragons, copies its answer and pastes it back. The page solves the whole game by itself, and the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
 
-<sub>27 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/dragon.json).</sub>
+<sub>66 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chats are mock-ups, and the AI's answer is [one of the examples](examples/dragon.json).</sub>
 
 ## Lock a message
 
-1. Open the page and press **Lock a message**. Say who it is for, and write what is locked inside.
-2. Pick up to three puzzles: a maze, a jigsaw, things to find, a magic glass or a folded word. Add a question only your friend can answer, if you like.
-3. Press **Send it** and paste the link into a message.
+1. [Open lockparlor](https://ravistakumar.github.io/lockparlor/) and press **Lock a message**. Say who it is for and who it is from.
+2. Write what is locked inside.
+3. Pick up to three puzzles: a maze, a jigsaw, things to find, a magic glass or a folded word. Add a question only your friend can answer, if you like.
+4. Pick who keeps watch and the color of the room, and press **Done**.
+5. Press **Send it**. On a phone, pick who gets it. On a computer the link is copied, so paste it into a message.
 
 Your friend solves the puzzles with a finger. The wheels of the lock turn along, each lock springs open, and behind the last one is your message. There is nothing to print and nothing to install. The message travels inside the link, scrambled, and is never sent to us. It keeps out a peek, not somebody who can program, so don't lock up real secrets.
 
@@ -24,7 +26,7 @@ A birthday where the dragon forgot the cake. A flat where somebody ate the chedd
 
 ### Make one
 
-1. [Open lockparlor](https://ravistakumar.github.io/lockparlor/).
+1. [Open lockparlor](https://ravistakumar.github.io/lockparlor/) and press **A whole escape room at home**.
 2. Say who plays, what happened and what your home is like, then tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
 3. Come back and press **Paste the answer**. If the game can't be won, the page says why and writes the fix request for you.
 4. Press **Print the game**, on one side of the paper only. Get scissors and tape. Cut, fold the printed envelopes and fill them, hide the papers. The first sheet tells you what goes where, without giving away a code.
