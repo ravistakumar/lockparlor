@@ -87,3 +87,9 @@ test("MCP: answers over standard input and output, one line each", () => {
   const r = run(["mcp"], `{"jsonrpc":"2.0","id":1,"method":"ping"}\nnot json\n`);
   assert.deepEqual(r.stdout.trim().split("\n").map((l) => JSON.parse(l).error?.code ?? "ok"), ["ok", -32700]);
 });
+test("The page's screen styles never reach a printed sheet", () => {
+  const css = fs.readFileSync(path.join(root, "src/web/style.css"), "utf8"), pages = fs.readFileSync(path.join(root, "src/core/pages.js"), "utf8");
+  const sheets = [...pages.matchAll(/\badd\("([a-z ]+)"/g)].flatMap((m) => m[1].split(" "));
+  assert.ok(sheets.includes("letter"));
+  for (const name of sheets) assert.doesNotMatch(css, new RegExp(`\\.${name}\\b`), `.${name} is a printed sheet`);
+});
