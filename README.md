@@ -15,8 +15,8 @@ A birthday where the dragon forgot the cake. A flat where somebody ate the chedd
 ## Make one
 
 1. [Open lockparlor](https://ravistakumar.github.io/lockparlor/).
-2. Say who plays, what happened and what your home is like, then press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back. If the game can't be won, the page says why and writes the fix request for you.
+2. Say who plays, what happened and what your home is like, then tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
+3. Come back and press **Paste the answer**. If the game can't be won, the page says why and writes the fix request for you.
 4. Press **Print the game**, on one side of the paper only. Get scissors and tape. Cut, fold the printed envelopes and fill them, hide the papers. The first sheet tells you what goes where, without giving away a code.
 5. Press **Open the lock screen** and hand over your phone or laptop. To use another one, press **Copy the players' link** and open that link there. Look innocent.
 

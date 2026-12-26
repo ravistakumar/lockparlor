@@ -54,6 +54,27 @@ button:hover { border-color: var(--wine); } button:disabled { opacity: .55; curs
 }
 @media (max-width: 370px) { #go, #mine { font-size: 14px; padding: 12px 11px; } #controls { gap: 5px; } #shelf { gap: 3px; } #shelf button { width: 46px; } #typing input { width: 160px; } #bar button { padding: 6px 10px; } .round { width: 48px; } }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+
+/* the trip to a chatbot and back */
+.ask { font-size: 14.5px; font-weight: 600; margin: 9px 0 8px; } .chats { display: flex; gap: 6px; } .chats a, #paste, #welcome [data-paste] { background: #7a1238; color: #fff; border: 0; border-radius: 8px; font-weight: 800; text-decoration: none; min-height: 50px; } .chats a { flex: 1; display: grid; place-items: center; } .chats a:hover, #paste:hover, #welcome [data-paste]:hover { filter: brightness(1.1); background: #7a1238; } #paste { width: 100%; margin: 0 0 8px; }
+#panel .plain { width: auto; border: 0; background: none; padding: 6px 0; min-height: 44px; font-size: 14px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+#welcome { position: fixed; z-index: 4; left: calc(50% + 186px); bottom: 168px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: #fffdf5; color: #1d1a22; padding: 10px 10px 10px 18px; border-radius: 8px; box-shadow: 0 8px 30px #0007; } #welcome p { font-size: 15px; line-height: 1.3; margin: 0; } #welcome button { flex: none; white-space: nowrap; padding: 9px 16px; } #welcome #later { background: none; border: 0; color: inherit; width: 44px; min-height: 44px; padding: 0; }
+.away #toast.on { z-index: 6; } .filming #welcome { display: none; } #shelf [data-mine] span { margin: 0; color: inherit; }
+@media (min-width: 821px) { #shelf { justify-content: safe center; overflow-x: auto; scrollbar-width: none; } #shelf button { flex: none; } }
+@media (max-width: 820px) { #welcome { left: 10px; right: 10px; bottom: 10px; transform: none; } #welcome p { flex: 1; } #shelf { justify-content: safe center; overflow-x: auto; scrollbar-width: none; pointer-events: auto; } #shelf button { flex: none; } #shelf [data-mine] span { display: block; } }
+#begin { background: #7a1238 !important; color: #fff !important; } #begin span { font-weight: 800; color: inherit; margin: 0; } #begin small { font-size: 13px; line-height: 1.1; font-weight: 800; text-align: left; } @media (min-width: 821px) { #shelf #begin { display: none; } }
+.landed #toast { visibility: hidden; } #shelf [data-mine] small { display: block; width: 100%; padding: 0 4px; font-size: 11px; line-height: 1.2; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } #trouble ul { margin-bottom: 10px; }
+.ask { text-wrap: balance; } @media (max-width: 480px) { #welcome p span { display: none; } #welcome { padding-left: 14px; gap: 6px; } #welcome #later { width: 40px; } } .ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } body:has(#trouble:not([hidden])) #welcome { display: none; }
+@media print { #welcome { display: none !important; } }
+/* on a computer step 2 is always in view, so its button lights up and no bar covers the scene */
+@media (min-width: 821px) { #welcome { display: none; } .away #paste { animation: here 1.6s ease-in-out infinite; } }
+@keyframes here { 50% { box-shadow: 0 0 0 5px #ffffffb0, 0 0 0 8px #7a1238; } }
+@media (max-width: 820px) { #toast { width: max-content; } }
+@media (prefers-reduced-motion: reduce) { .away #paste { animation: none; outline: 3px solid currentColor; outline-offset: 3px; } }
+#shelf #begin, #shelf [data-mine] { width: auto; max-width: 124px; border-radius: 8px; padding: 0 10px; display: flex; align-items: center; justify-content: center; gap: 6px; } #shelf #begin { width: 104px; }
+#shelf [data-mine] { background: #fffdf5; color: #1d1a22; border: 2px solid #0000; -webkit-mask: none; mask: none; outline: 0; } #shelf [data-mine][aria-current=true] { border-color: #7a1238; background: #fffdf5; color: #1d1a22; box-shadow: none; } #shelf [data-mine] span { font-size: 20px; } #shelf [data-mine] small { width: auto; padding: 0; font-size: 13px; }
+@media (max-width: 820px) { #shelf { padding-left: 10px; padding-right: 10px; } }
+@media (max-width: 820px) { .away #toast { bottom: 96px; } }
 #paper { display: none; }
 @page { margin: 0; }
 @media print {
@@ -105,12 +126,15 @@ button:hover { border-color: var(--wine); } button:disabled { opacity: .55; curs
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
     </div>
     <textarea id="wish" rows="3" maxlength="900" aria-label="Your idea"></textarea>
-    <button id="copy" class="main">Copy it for my AI</button>
-    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+    <p class="ask">Tap your AI. We copy your request and open the chat. Paste it there and send it.</p>
+    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <button id="copy" class="plain">Use another AI: just copy it</button>
+    <p class="hint">Free, no account. This page keeps your words on this device. Your AI sees them when you paste them there.</p>
   </section>
   <section>
     <h2>2. Bring back the answer</h2>
-    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <button id="paste" data-paste>Paste the answer</button>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <div id="trouble" role="alert" hidden>
       <h3></h3>
       <button id="fix">Copy a fix request for my AI</button>
@@ -125,9 +149,11 @@ button:hover { border-color: var(--wine); } button:disabled { opacity: .55; curs
     <div class="row"><button id="players"></button><button id="host"></button></div>
     <div class="row"><button id="film">Save a video</button></div>
     <p class="hint">You are the host: this page has the answers. Players get the lock screen, which doesn't. Hide papers only where it is safe and easy to reach, and never lock a real door.</p>
+    <button id="forget" class="plain" hidden>Forget my games on this device</button>
   </section>
 </aside>
 <div id="paper"></div>
+<div id="welcome" role="status" hidden><p><b>Got your answer?</b> <span>Copy all of it, then:</span></p><button data-paste>Paste the answer</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="toast" role="status"></div>
 <script type="module">// src/core/things.js
 const m2 = await (async () => {
@@ -242,11 +268,25 @@ class RecipeError extends Error { constructor(problems) { super(problems.join("\
 const AGES = ["kids", "family", "grown-ups"];
 const MOODS = { wine: "#5b1230", forest: "#12453b", midnight: "#1c2458", seaside: "#0f5468", candy: "#a3265f", office: "#3e4657" };
 
+// Every whole { ... } in the text, newest first: a copied chat starts with the request, and the example in it is not the answer.
+// Small ones are left out, because an AI may quote a piece of its recipe afterwards. An object that never ends means the answer was cut off.
+function objects(text) {
+  const all = []; let start = -1, depth = 0, quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === "\\") i++; else if (c === '"') quoted = false; continue; }
+    if (depth && c === '"') quoted = true;
+    else if (c === "{") { if (depth || /^\{\s*["\u201c\u201d]/.test(text.slice(i, i + 80))) { if (!depth++) start = i; } }
+    else if (c === "}" && depth && !--depth) all.push(text.slice(start, i + 1));
+  }
+  const keys = (t) => { try { return Object.keys(JSON.parse(t)); } catch { return []; } }, most = all.reduce((a, t) => (t.length > a.length ? t : a), ""), like = keys(most);
+  return { whole: all.filter((t) => t.length > most.length * 0.3 || keys(t).filter((k) => like.includes(k)).length > 2).reverse(), cut: depth > 0 && all.length > 0 && text.length - start > 40 };
+}
 function readJson(input) {
   if (input && typeof input === "object") return input;
   const text = String(input ?? "");
   if (text.length > 200000) throw new RecipeError(["That is far too long to be an escape room."]);
-  const tries = [text, ...[...text.matchAll(/```[a-z]*\s*([\s\S]*?)```/gi)].map((m) => m[1]), text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)];
+  const { whole, cut } = objects(text), tries = [text, ...(cut ? [] : [...whole, ...[...text.matchAll(/```[a-z]*\s*([\s\S]*?)```/gi)].map((m) => m[1]).reverse(), text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)])];
   for (const t of tries) for (const fix of [(x) => x, (x) => x.replace(/,(\s*[}\]])/g, "$1"), (x) => x.replace(/[\u201c\u201d]/g, '"').replace(/,(\s*[}\]])/g, "$1")]) {
     try { const v = JSON.parse(fix(t.trim())); if (v && typeof v === "object") return v; } catch { /* try the next one */ }
   }
@@ -934,8 +974,83 @@ function music(kind, tense = 0, loud = 1) {
 
 return { isMuted, mute, wake, tape, tick, pop, wrong, paper, hush, fanfare, music };
 })();
-// src/web/examples.js
+// src/web/trip.js
 const m14 = await (async () => {
+// The trip to a chatbot and back: one tap out, one tap home, and nothing lost on the way.
+// Everything is kept in this browser only. Private windows and blocked storage just forget.
+const $ = (id) => document.getElementById(id);
+const bare = (t) => String(t).replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, "");
+const flat = (t) => String(t).replace(/\s+/g, " ").trim();
+function shelfOf(app) {
+  const name = `${app}:mine`, get = (k, or) => { try { return JSON.parse(localStorage.getItem(k)) ?? or; } catch { return or; } }, set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* the visitor's browser keeps nothing */ } };
+  const list = () => { const l = get(name, []); return Array.isArray(l) ? l.filter((r) => r && typeof r === "object") : []; };
+  return {
+    list, keep(r) { const s = JSON.stringify(r); set(name, [r, ...list().filter((o) => JSON.stringify(o) !== s)].slice(0, 12)); },
+    clear() { for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
+    get wish() { const w = get(`${app}:wish`, ""); return typeof w === "string" ? w.slice(0, 600) : ""; }, set wish(v) { set(`${app}:wish`, v || null); },
+    // How the last request starts, how long it is and how the example in it ends, so that it is never mistaken for the answer, even after a refresh.
+    set sent(t) { const b = bare(t); set(`${app}:sent`, { start: flat(t).slice(0, 60), size: flat(t).length, end: b.slice(0, b.lastIndexOf("}") + 1).slice(-80) }); },
+    // The request alone, or a copy of a chat in which no recipe comes after the request.
+    isSent(t) {
+      const s = get(`${app}:sent`, null), f = flat(t), b = bare(t); if (!s || typeof s.start !== "string" || typeof s.end !== "string" || !s.start || !f.includes(s.start)) return false; if (f.length < s.size + 40) return true;
+      const at = b.lastIndexOf(s.end); return !!s.end && at >= 0 && at === b.indexOf(s.end) && !b.slice(at + s.end.length).includes('{"');
+    },
+    // A trip is forgotten after an hour, so an old one never greets a new visit.
+    get away() { return Date.now() - Number(get(`${app}:away`, 0)) < 36e5; }, set away(on) { set(`${app}:away`, on ? Date.now() : null); },
+  };
+}
+
+// Copies during the tap itself. A new tab opens at once after it, and by then it would be too late.
+function copyNow(text) {
+  const t = document.createElement("textarea"), was = document.activeElement; t.value = text; t.readOnly = true; t.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px"; document.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch { /* tried below */ } t.remove(); was?.focus?.({ preventScroll: true });
+  if (ok) return Promise.resolve(true); return navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : Promise.resolve(false);
+}
+
+function chatTrip({ shelf, request, answer, say }) {
+  let later; const canPaste = !!navigator.clipboard?.readText, bar = $("welcome");
+  const ask = document.querySelector(".ask"), usually = ask.textContent;
+  const wait = (on) => { shelf.away = on; if (!on) { ask.textContent = usually; ask.classList.remove("told"); } document.body.classList.toggle("away", on); bar.hidden = !on; $("paste").hidden = !canPaste; };
+  // While the bar is up on a phone, messages go inside it, so that nothing covers the page.
+  const line = bar.querySelector("p"), usual = line.innerHTML, tell = (message) => { if (bar.hidden || innerWidth > 820) { say(message); return; } line.textContent = message; clearTimeout(later); later = setTimeout(() => { line.innerHTML = usual; }, 6000); };
+  const tidy = () => { $("forget").hidden = !shelf.wish && !shelf.list().length; }; const list = $("trouble").querySelector(":scope > ul"); if (list) $("fix").before(list);
+  const own = (text) => shelf.isSent(text) && (tell("That's only your request. Send it to your AI, then copy what it says."), true);
+  const leave = async (text) => {
+    const ok = await copyNow(text); if (!ok) { say("Your browser didn't allow copying."); return; }
+    wait(true); shelf.sent = text; ask.textContent = "Copied! Paste it into the chat and send it."; ask.classList.add("told");
+    if (!$("trouble").hidden) { $("trouble").hidden = true; ask.scrollIntoView({ block: "center" }); }
+  };
+  document.querySelectorAll("[data-chat]").forEach((a) => a.addEventListener("click", () => leave(request())));
+  $("copy").onclick = () => leave(request());
+  $("wish").value = shelf.wish; $("wish").addEventListener("input", () => { shelf.wish = $("wish").value; tidy(); }); tidy();
+  const byHand = (why) => { say(why); $("answer").scrollIntoView({ block: "center" }); $("answer").focus({ preventScroll: true }); };
+  for (const b of document.querySelectorAll("[data-paste]")) b.onclick = async () => {
+    if (!canPaste) { byHand("Hold your finger in the box, then choose Paste."); return; }
+    let text; try { text = await navigator.clipboard.readText(); } catch { byHand("Paste it into this box."); return; }
+    if (!text.trim()) { tell("Nothing is copied yet. Copy your AI's answer first."); return; }
+    if (own(text)) return;
+    answer(text);
+  };
+  $("later").onclick = () => wait(false);
+  if (shelf.away) wait(true);
+  // When an answer lands, the scene speaks for itself: no message covers it.
+  return { home: (landed) => { wait(false); if (landed) { document.body.classList.add("landed"); setTimeout(() => document.body.classList.remove("landed"), 5000); } }, leave, own };
+}
+
+// True where a tap can open the phone's own share menu.
+const phone = () => !!navigator.share && matchMedia("(pointer: coarse)").matches;
+for (const b of [$("share")]) if (b && phone() && /^Copy (a|the) link$/.test(b.textContent)) b.textContent = "Share";
+
+// The phone's own share menu where there is one, and a copied link everywhere else.
+async function send({ title, url, text, copied, say }) {
+  if (url && phone()) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  say((await copyNow(url || text)) ? copied : "Your browser didn't allow copying.");
+}
+
+return { shelfOf, copyNow, chatTrip, send };
+})();
+// src/web/examples.js
+const m15 = await (async () => {
 const EXAMPLES = {"cheese": {"name":"Who stole the cheese?","line":"Four flatmates. One empty shelf. Somebody smells of cheddar.","age":"grown-ups","mood":"wine","portrait":"cheese","story":"Last night there was a whole wheel of cheddar in this flat. This morning there are three crumbs and a very bad feeling. The thief was careless and left papers everywhere. Open all four locks, find out who did it, and do it before breakfast, because there is only toast now.","ending":"The last envelope holds a photo: it is Kevin. Kevin is the mouse behind the bookshelf. He has eaten better than all of you this month, he pays no rent, and he would like crackers next time. Case closed. Order a pizza.","locks":[{"id":"lunchbox","name":"The suspicious lunchbox","code":"3825","opens":"Inside the lunchbox: no lunch. Only a receipt for forty crackers, and a card full of little windows."},{"id":"rota","name":"The cleaning rota","code":"BROOM","opens":"Nobody has cleaned since March. But somebody has been sweeping up crumbs at night, and that is even more suspicious."},{"id":"alibi","name":"The box of alibis","code":"7164","opens":"Four alibis. Three are boring. The fourth is written in very, very small handwriting."},{"id":"vault","name":"The cheese vault","code":"NIBBLE","opens":"The vault swings open. It smells wonderful."}],"clues":[{"name":"Photo of the crime","puzzle":"count","lock":"lunchbox","place":"under a sofa cushion","things":["cheese","mouse","sock","cup"],"story":"Taken at 2:14 in the morning by a cat with a phone."},{"name":"Note on the mirror","puzzle":"mirror","lock":"rota","gives":"BR","place":"between two books","says":"it was not me","story":"An honest person would have written this the right way round."},{"name":"Torn-up rota","puzzle":"pieces","lock":"rota","gives":"OOM","in":"lunchbox","story":"Somebody did not want us to see whose turn it was."},{"name":"Number soup","puzzle":"window","lock":"alibi","place":"inside a cooking book","tool_in":"lunchbox","story":"Too many numbers. The lunchbox knows which ones matter."},{"name":"A very small letter","puzzle":"wheel","lock":"vault","gives":"NIB","in":"alibi","tool_in":"rota","says":"I regret nothing","story":"Written with a whisker dipped in ink."},{"name":"Way through the walls","puzzle":"maze","lock":"vault","gives":"BLE","in":"alibi","things":["mouse","cheese"],"story":"The thief walks this way every night. So must you."}]}, "dragon": {"name":"The dragon forgot the cake","line":"It is Mila's birthday, and Smoky has locked away the party.","age":"kids","mood":"candy","portrait":"cake","story":"Oh no! Smoky the little dragon wanted to help with the birthday. He put the cake somewhere safe. Then he locked it up. Then he forgot everything! He only remembers that he hid some papers in this room. Can you find them and open his three locks?","ending":"Hooray! You found the party! Smoky is so happy that he hiccups a tiny cloud of glitter. He is very sorry, and he would love a small piece of cake. A big one is fine too. Happy birthday, Mila!","locks":[{"id":"nest","name":"Smoky's nest","code":"352","opens":"The nest is open! Smoky left you something in here, and it is a bit crumbly."},{"id":"toybox","name":"The giggling toy box","code":"FUN","opens":"Hee hee hee! The toy box was only ticklish."},{"id":"party","name":"The party door","code":"ROAR","opens":"The door goes POP, and it smells like candles and sugar."}],"clues":[{"name":"Smoky's holiday photo","puzzle":"count","lock":"nest","place":"under a pillow","things":["balloon","duck","cat"],"story":"Smoky says: count them quickly, before the ducks move!"},{"name":"Broken picture","puzzle":"pieces","lock":"toybox","in":"nest","story":"Smoky sat on it. Can you put it back together?"},{"name":"The duck's walk","puzzle":"maze","lock":"party","gives":"RO","place":"behind a curtain","things":["duck","cake"],"story":"Help the duck walk to the cake."},{"name":"Folded secret","puzzle":"fold","lock":"party","gives":"AR","in":"toybox","story":"The ends want to give each other a kiss."}]}, "rain": {"name":"The captain under the sofa","line":"It rains. It has rained since lunch. Then the sofa coughs.","age":"family","mood":"seaside","portrait":"duck","story":"A very small voice comes from under the sofa. It is Captain Quack, terror of the bathtub. His ship sank in a puddle, his treasure is locked away, and his crew has gone home because of the weather. He will share the treasure with anyone who can open five locks. He may be lying about the sharing.","ending":"The treasure is real! It is one gold button, a dried pea and the best map in the world. It shows this very room, with a big cross where you are standing. The captain salutes. You are the crew now. It has stopped raining, probably.","locks":[{"id":"bottle","name":"The message bottle","code":"4296","opens":"Pop! Out comes a puff of sea air and a sheet of very odd signs."},{"id":"drawer","name":"The parrot's drawer","code":"SOCK","opens":"The parrot is not here. He left a note: gone to buy an umbrella."},{"id":"barrel","name":"The pickle barrel","code":"618","opens":"There are no pickles left. The captain looks at the ceiling and whistles."},{"id":"map","name":"The map case","code":"ANCHOR","opens":"The map is upside down. So is the captain."},{"id":"chest","name":"The treasure chest","code":"SPLASH","opens":"The lid creaks. Something in there is shining."}],"clues":[{"name":"The view from the ship","puzzle":"count","lock":"bottle","place":"under the rug","things":["fish","boat","duck","umbrella"],"story":"Drawn by the captain, who gets seasick in puddles."},{"name":"Laundry day","puzzle":"fold","lock":"drawer","place":"inside a clean pair of socks","story":"Pirates always fold. Nobody talks about it."},{"name":"Letter from the crew","puzzle":"symbols","lock":"map","in":"bottle","tool_in":"drawer","says":"we want biscuits","story":"They wrote it in secret signs, so the captain could pretend he had not seen it."},{"name":"Swimming lesson","puzzle":"maze","lock":"barrel","place":"behind a picture book","things":["duck","boat"],"story":"The captain says he took the short way. There is no short way."},{"name":"The dry half","puzzle":"pieces","lock":"chest","gives":"SPL","in":"barrel","story":"A wave got it. A small wave. All right, a glass of water."},{"name":"The wet half","puzzle":"mirror","lock":"chest","gives":"ASH","in":"map","place":"inside a rain boot","says":"not a real map","story":"The captain wrote this while looking at himself."}]}, "farewell": {"name":"Dana may not leave","line":"Dana has a new job. The office has other plans.","age":"grown-ups","mood":"office","portrait":"plant","story":"Today is Dana's last day. It would be a shame if somebody had locked up the goodbye card, the cake money and the only working stapler. Management regrets to inform you that nobody remembers the codes. Meeting rooms are booked. Coffee is low. The plant saw everything and is not talking.","ending":"Inside is a card signed by everyone, including three people nobody knows. Dana is officially released, on one condition: the plant goes too. It has been in every meeting since 2016 and it deserves some sun. Goodbye, Dana. We will never work out the printer without you.","locks":[{"id":"inbox","name":"The unread inbox","code":"9417","opens":"9999 messages. One of them matters. It is about lunch."},{"id":"printer","name":"The printer nobody fixes","code":"TONER","opens":"It prints! It has printed something from 2019, but it prints."},{"id":"meeting","name":"The meeting with no end","code":"26835","opens":"It could have been an email. Here is the email."},{"id":"card","name":"The goodbye card","code":"PENCIL","opens":"Everybody hold hands. Not you, Greg."}],"clues":[{"name":"Tidy desk policy","puzzle":"count","lock":"inbox","place":"under a keyboard","things":["cup","plant","book","banana"],"story":"Facilities counted everything on Dana's desk. It took a week."},{"name":"Paper jam","puzzle":"fold","lock":"printer","place":"in the middle of a pile of old printouts","story":"Error 41: paper is confused. Please help it."},{"name":"Minutes of the meeting","puzzle":"maze","lock":"meeting","in":"inbox","gives":"268","things":["cup","banana"],"story":"We went through everything. Then we went through it again."},{"name":"The seating plan","puzzle":"window","lock":"meeting","gives":"35","place":"behind a whiteboard","tool_in":"printer","story":"Nobody sits where they should. The printer knows who does."},{"name":"Strictly confidential","puzzle":"symbols","lock":"card","gives":"PEN","in":"meeting","says":"dana is the best","story":"Written by somebody from legal, who asked not to be named."},{"name":"Shredded by mistake","puzzle":"pieces","lock":"card","gives":"CIL","in":"meeting","story":"Greg says he thought it was the toaster."}]}, "ghost": {"name":"The ghost who liked us","line":"Two people, one evening, and a third who will not go home.","age":"grown-ups","mood":"midnight","portrait":"ghost","minutes":45,"story":"Good evening. My name is Edmund and I have haunted this home since 1874. You two are the first people here who talk to each other at dinner, and I have grown fond of it. So I have hidden a small present. I would simply give it to you, but my hands go through things. Three locks. Take your time. I have plenty.","ending":"You did it, together, and with only a little arguing. Here is my present: this evening is now officially yours. No dishes, no phones, one slow dance in the living room. I will look the other way. I will hum the music, too. Yours, for ever and rather literally, Edmund.","locks":[{"id":"diary","name":"Edmund's diary","code":"5271","opens":"Dear diary. They burned the pasta again, and laughed for ten minutes. I like them."},{"id":"piano","name":"The silent piano","code":"WALTZ","opens":"One key goes down by itself. Then another. He has been practising."},{"id":"heart","name":"The heart-shaped box","code":"DANCE","opens":"The lid opens slowly, because somebody wants it to be dramatic."}],"clues":[{"name":"Edmund looks in the mirror","puzzle":"mirror","lock":"diary","place":"next to your favourite photo","says":"I see nobody","story":"He tries every evening. It is not going well."},{"name":"Sheet music","puzzle":"wheel","lock":"piano","place":"between two records or books","tool_in":"diary","says":"play it slowly","story":"The notes make no sense. Something from the diary may help."},{"name":"How ghosts walk home","puzzle":"maze","lock":"heart","gives":"DAN","in":"diary","place":"under one of the dinner plates","things":["ghost","cup"],"story":"Straight through the wall is faster, but he wants to be fair."},{"name":"A letter in two halves","puzzle":"fold","lock":"heart","gives":"CE","in":"piano","story":"Two halves. It is not a subtle ghost."}]}};
 return { EXAMPLES };
 })();
@@ -951,7 +1066,8 @@ const { forPlayers, openLock, startHints, readGame, to64, from64 } = m10;
 const { chatPrompt, changePrompt, fixPrompt } = m11;
 const { room, lamp, portrait, padlock, lockShape, burst, drawBoard, miniature, charsOf, thing, SERIF, rr } = m12;
 const { wake, mute, isMuted, tape, tick: click, pop, wrong, paper: rustle, hush, fanfare, music } = m13;
-const { EXAMPLES } = m14;
+const { copyNow, send, shelfOf, chatTrip } = m14;
+const { EXAMPLES } = m15;
 
 const PAGE = document.documentElement.cloneNode(true); PAGE.querySelectorAll("#host-game, #players-game").forEach((s) => s.remove()); // this page as it came, to make the players' page from
 const $ = (id) => document.getElementById(id), canvas = $("stage"), x = canvas.getContext("2d"), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -960,15 +1076,9 @@ let current = null, proof = null, problems = [], failed = null, links = {}, film
 const wall = { locks: [], codes: null, at: 0, pos: [], go: [], open: new Set(), since: new Map(), swing: 0, shake: 0, focus: -1, idle: 0 }, eye = [0, 0];
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3400); }
-async function copy(value, done) {
-  try { await navigator.clipboard.writeText(value); } catch {
-    const t = document.createElement("textarea"); t.value = value; t.style.position = "fixed"; t.style.opacity = "0"; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove();
-    if (!ok) { toast("Your browser didn't allow copying."); return; }
-  }
-  toast(done);
-}
+const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("lockparlor");
 const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text, ...props });
-function trouble(title, list, { fixable = true } = {}) { problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title; $("trouble").querySelector("ul").replaceChildren(...list.map((p) => el("li", p))); }
+function trouble(title, list, { fixable = true } = {}) { const again = /^That isn/.test(title); if (again) list = ["This looks like ordinary chat. Copy your AI's whole answer and paste it here. If it only chatted, send my request again."]; $("fix").textContent = again ? "Copy my request again" : "Copy a fix request for my AI"; $("fix").dataset.again = again ? "1" : ""; problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title; $("trouble").querySelector("ul").replaceChildren(...list.map((p) => el("li", p))); }
 
 // ---- the lock on the wall ----
 const lockNow = () => wall.locks[wall.at], wrap = (v, n) => ((Math.round(v) % n) + n) % n;
@@ -1040,9 +1150,9 @@ function proofTick(dt, l) {
 }
 
 // ---- opening a game as the host ----
-function words() { if (!current) return; const bad = problems.length > 0; $("title").textContent = $("shelf").querySelector("[aria-current=true]") ? `Example: ${current.name}` : current.name; $("line").textContent = bad ? "Almost. Copy the fix request and paste it into your AI." : current.line; $("go").textContent = innerWidth > 820 ? "Watch it solve itself" : "Watch it solve"; $("go").hidden = bad; }
+function words() { if (!current) return; const bad = problems.length > 0; $("title").textContent = $("shelf").querySelector("[aria-current=true]:not([data-mine])") ? `Example: ${current.name}` : current.name; $("line").textContent = bad ? "Almost. Copy the fix request and paste it into your AI." : current.line; $("go").textContent = innerWidth > 820 ? "Watch it solve itself" : "Watch it solve"; $("go").hidden = bad; }
 function open(input, { key = null, shared = false } = {}) {
-  let recipe; try { recipe = parseRecipe(input); } catch (e) { if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input; trouble("This recipe needs a fix first", e instanceof RecipeError ? e.problems : ["lockparlor couldn't read this. Ask your AI for a simpler game."], { fixable: !shared }); return false; }
+  let recipe; try { recipe = parseRecipe(input); } catch (e) { if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input; trouble(typeof input === "string" && !input.includes("{") ? "That isn't a game yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["lockparlor couldn't read this. Ask your AI for a simpler game."], { fixable: !shared }); return false; }
   stopProof(); current = recipe; failed = null; proof = prove(recipe); trouble("This game can't be won yet", proof.problems); for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key));
   const locks = recipe.locks.map((l, i) => ({ name: l.name, size: l.code.length, number: /^\d/.test(l.code), sign: i })), codes = recipe.locks.map((l) => l.code); map = look = null; for (const b of ["print", "play", "players", "host", "film"]) $(b).disabled = !proof.works;
   if (proof.works) { const z = makePuzzles(recipe), cards = new Map(); z.forEach((q, i) => { cards.set(`c${i}`, miniature(q.marks)); if (q.tool) cards.set(`t${i}`, miniature(q.tool.marks, q.tool.tall)); }); map = board(recipe, proof); look = { cards, locks, codes, gives: recipe.clues.map((c) => c.gives) }; }
@@ -1051,11 +1161,12 @@ function open(input, { key = null, shared = false } = {}) {
 }
 const mode = () => document.querySelector("[name=mode]:checked").value, ideas = { new: "A rainy Sunday for two kids who love pirates. We have a sofa, a piano and a very lazy dog called Biscuit.", change: "Make the dog the thief, and add one more lock" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = ideas[mode()]; })); $("wish").placeholder = ideas.new;
-$("copy").onclick = () => copy(mode() === "change" && current ? changePrompt($("wish").value, current) : chatPrompt($("wish").value), "Copied. Now paste it into your AI.");
-$("fix").onclick = () => copy(fixPrompt(problems, failed ?? current), "Copied. Paste it into the same chat.");
+const travel = chatTrip({ shelf: kept, say: toast, request: () => mode() === "change" && current ? changePrompt($("wish").value, current) : chatPrompt($("wish").value), answer: async (t) => { $("answer").value = t; await readAnswer(); if (!$("trouble").hidden) $("trouble").scrollIntoView({ block: "center" }); } });
+$("fix").onclick = () => travel.leave($("fix").dataset.again ? chatPrompt($("wish").value) : fixPrompt(problems, failed ?? current));
 $("mine").onclick = () => $("panel").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
 let typing;
-function readAnswer() { if (film) return; if (!$("answer").value.trim()) { trouble("", []); return; } if (open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820 && !problems.length) scrollTo({ top: 0, behavior: "smooth" }); toast(problems.length ? "Almost. Copy the fix request for your AI." : "It's on the wall, and it can be won."); } }
+function readAnswer() { if (film) return; if (!$("answer").value.trim()) { trouble("", []); return; } if (travel.own($("answer").value)) return;
+  if (open($("answer").value)) { travel.home(!problems.length); if (!problems.length) { kept.keep({ name: String(current?.name ?? current?.recipe?.name ?? document.title), text: $("answer").value }); showMine("mine0"); } history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820 && !problems.length) scrollTo({ top: 0, behavior: "smooth" }); toast(problems.length ? "Almost. Copy the fix request for your AI." : "It's on the wall, and it can be won."); } }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer)); $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });
 const SVG = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="${d}"/></svg>`, ON = SVG("M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"), OFF = SVG("m17 9 5 6m0-6-5 6");
 $("sound").innerHTML = ON; $("sound").onclick = () => { const m = !isMuted(); if (!m) wake(); mute(m); $("sound").innerHTML = m ? OFF : ON; $("sound").setAttribute("aria-label", m ? "Turn the sound on" : "Turn the sound off"); };
@@ -1141,7 +1252,18 @@ $("film").onclick = () => {
 };
 
 const FACES = { cheese: "🧀", dragon: "🎂", rain: "🦆", farewell: "🪴", ghost: "👻" };
+// Your own come first. They are kept in this browser only.
+function showMine(now = "") {
+  $("shelf").querySelectorAll("[data-mine]").forEach((b) => b.remove()); $("forget").hidden = !kept.list().length && !kept.wish;
+  const at = $("shelf").querySelector("button:not(#begin)"); if (now) for (const b of $("shelf").querySelectorAll("button")) b.setAttribute("aria-current", "false");
+  kept.list().filter((o) => typeof o.text === "string" && typeof o.name === "string").forEach((o, i) => {
+    const b = document.createElement("button"); b.dataset.key = b.dataset.mine = `mine${i}`; b.title = o.name; b.setAttribute("aria-label", o.name); b.append(Object.assign(document.createElement("span"), { textContent: "⭐" })); b.append(false ? o.name : Object.assign(document.createElement("small"), { textContent: o.name }));
+    b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
+  });
+}
+$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) { const b = el("button", FACES[key], { title: r.name, onclick: () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); } }); b.dataset.key = key; b.setAttribute("aria-label", r.name); $("shelf").append(b); }
+showMine();
 const given = $("host-game"), sealed = $("players-game"); // set when a page was saved with a game inside
 let how = sealed ? null : await fromLink();
 if (sealed) startGame(sealed.textContent, true); else if (how !== "ok") { if (!(given && open(given.textContent, { shared: true })) && Object.keys(EXAMPLES).length) open(...((k) => [EXAMPLES[k], { key: k }])(Object.keys(EXAMPLES)[0])); if (how === "broken") brokenLink(); }

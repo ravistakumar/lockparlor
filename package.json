@@ -10,6 +10,6 @@
   "files": ["bin", "src", "examples", "skills", "lockparlor.html"],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/puzzles.test.mjs test/prove.test.mjs test/seal.test.mjs test/tools.test.mjs"
+    "test": "node --test test/puzzles.test.mjs test/prove.test.mjs test/seal.test.mjs test/tools.test.mjs test/chat.test.mjs"
   }
 }
