@@ -28,14 +28,17 @@ export function plan({ to = "", by = "", note = "", kinds = [], ask = "", answer
   const r = seeded(`${seed}|box`), words = r.shuffle(WORDS), steps = kinds.filter((k) => SORTS[k]).slice(0, MOST.locks).map((kind, i) => ({ kind, seed: `${seed}|${i}`, gives: kind === "count" ? r.shuffle(["2", "3", "4", "5"]).slice(0, 3).join("") : words[i] }));
   if (neat(ask, MOST.ask) && !answerProblem(answer)) steps.unshift({ kind: "ask", ask: neat(ask, MOST.ask), seed: `${seed}|q`, gives: bare(answer) });
   if (!steps.length) steps.push({ kind: "maze", seed: `${seed}|0`, gives: words[0] });
-  return { to: neat(to, MOST.to), by: neat(by, MOST.by), note: neat(note, MOST.note) || NOTHING, mood: MOODS[mood] ? mood : "wine", portrait: NAMES.includes(portrait) ? portrait : "cat", salt: seed, steps };
+  return { to: neat(to, MOST.to), by: neat(by, MOST.by), note: neat(note, MOST.note) || NOTHING, mood: MOODS[mood] ? mood : "wine", portrait: NAMES.includes(portrait) ? portrait : "cat", steps };
 }
 const wheels = (s) => ({ size: s.gives.length, number: /^\d/.test(s.gives) });
 // A question never carries its answer, only the first letter for the hint. A drawn puzzle has to carry its word, or nobody could draw it.
 const carried = (s) => (s.kind === "ask" ? { kind: "ask", ask: s.ask, hint: s.gives[0] } : { kind: s.kind, seed: s.seed, gives: s.gives });
-export function lockUp(p) {
-  const n = p.steps.length; return { v: 2, to: p.to, by: p.by, mood: p.mood, portrait: p.portrait, salt: p.salt, first: veil(carried(p.steps[0]), p.salt),
-    locks: p.steps.map((s, i) => ({ ...wheels(s), box: seal(i === n - 1 ? { note: p.note } : { next: carried(p.steps[i + 1]) }, s.gives, `${p.salt}|${i}`) })) };
+// Every lock needs its own code and all the codes before it, so nobody gets past a question by guessing what comes later.
+const chain = (codes) => codes.join("|");
+// The salt is new every time. Mixing two versions of a message with the same one would give both away.
+export function lockUp(p, salt = freshSeed(16)) {
+  const n = p.steps.length, codes = p.steps.map((s) => s.gives); return { v: 2, to: p.to, by: p.by, mood: p.mood, portrait: p.portrait, salt, first: veil(carried(p.steps[0]), salt),
+    locks: p.steps.map((s, i) => ({ ...wheels(s), box: seal(i === n - 1 ? { note: p.note } : { next: carried(p.steps[i + 1]) }, chain(codes.slice(0, i + 1)), `${salt}|${i}`) })) };
 }
 const bad = () => { throw new Error("bad"); }, str = (v, most, least = 0) => (typeof v === "string" && v.length <= most && v.length >= least ? v : bad());
 function readStep(s) { // a link can be changed by anyone, so check every part
@@ -49,9 +52,10 @@ export function readBox(input) {
 }
 export const firstStep = (g) => readStep(unveil(g.first, g.salt));
 // The right code gives the next puzzle, or at the end the message. Any other code gives nothing.
-export function openBox(g, i, code) { const o = unseal(g.locks[i].box, code, `${g.salt}|${i}`); return !o ? null : i === g.locks.length - 1 ? { note: neat(str(o.note, 900), MOST.note) || NOTHING } : { next: readStep(o.next) }; }
+// "codes" are the codes of all locks so far, with the one for lock i at the end.
+export function openBox(g, i, codes) { const o = codes.length !== i + 1 ? null : unseal(g.locks[i].box, chain(codes), `${g.salt}|${i}`); return !o ? null : i === g.locks.length - 1 ? { note: neat(str(o.note, 900), MOST.note) || NOTHING } : { next: readStep(o.next) }; }
 // The small signs that help with folding and sticking are only there on paper.
 const bareOf = (l) => l.filter((m) => !m.sign);
 export const drawn = (s) => { const z = onePuzzle(s.kind, s.gives, s.seed); z.marks = bareOf(z.marks); z.tiles?.forEach((t) => { t.marks = bareOf(t.marks); }); return z; };
 export const task = (s) => { if (s.kind === "ask") return s.ask; if (s.kind !== "count") return SORTS[s.kind].say; const l = drawn(s).asked.map(many); return `Tap all the ${l.slice(0, -1).join(", ")} and ${l.at(-1)}.`; };
-export const freshSeed = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (v) => (v % 36).toString(36)).join("");
+export const freshSeed = (n = 6) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (v) => (v % 36).toString(36)).join("");
