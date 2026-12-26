@@ -4,7 +4,9 @@
 
 **[Open lockparlor](https://ravistakumar.github.io/lockparlor/)** on your phone or computer. Nothing to install, no account.
 
-![A brass padlock turns to 3825 and pops open. Then a board of clues and locks lights up in order until the last lock opens](docs/demo.gif)
+[![Someone types an idea into lockparlor, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a board of clues and locks solves itself until the last lock opens. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+
+<sub>27 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/dragon.json).</sub>
 
 Your AI writes the story, the locks and the hiding places. lockparlor makes the puzzles, so they are always correct. Then it plays the whole game itself, from the first paper to the last lock, before you print a single page.
 
@@ -13,14 +15,25 @@ A birthday where the dragon forgot the cake. A flat where somebody ate the chedd
 ## Make one
 
 1. [Open lockparlor](https://ravistakumar.github.io/lockparlor/).
-2. Say who plays, what happened and what your home is like, then press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+2. Say who plays, what happened and what your home is like, then press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
 3. Paste the answer back. If the game can't be won, the page says why and writes the fix request for you.
-4. Press **Print the game**, on one side of the paper only. Get scissors and tape. Cut, fill the envelopes, hide the papers. The first sheet tells you what goes where, without giving away a code.
-5. Open the lock screen on a phone or laptop, give it to the players, and look innocent.
+4. Press **Print the game**, on one side of the paper only. Get scissors and tape. Cut, fold the printed envelopes and fill them, hide the papers. The first sheet tells you what goes where, without giving away a code.
+5. Press **Open the lock screen** and hand over your phone or laptop. To use another one, press **Copy the players' link** and open that link there. Look innocent.
 
 The whole app is one file, so you can also keep it: open [`lockparlor.html`](lockparlor.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. lockparlor itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![The board with the proof: every clue in small, tied to the lock it opens](docs/page.png)
+![A brass padlock turns to 3825 and pops open. Then a board of clues and locks lights up in order until the last lock opens](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[lockparlor<br/>plays the whole game and proves it can be won]
+    C -->|good| D[Print it, hide it, play]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## What you get
 
