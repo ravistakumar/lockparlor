@@ -68,8 +68,9 @@ function paint(ctx, W, H, l, o) { // draws the whole parlor, on the stage or for
   if (l.lamp) lamp(ctx, l.lamp[0], l.lamp[1], l.lamp[2]); if (l.face) portrait(ctx, o.portrait, ...l.face, { look: o.eye, time: o.time });
 }
 let last = 0;
-function tick(now) {
-  const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; time += dt; if (film) film.tick(dt); else if (wall.locks.length) {
+function tick(now) { requestAnimationFrame(tick);
+  const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; time += dt; if (!film && (canvas.clientWidth < 170 || canvas.clientHeight < 230)) return; // no room to draw, such as while it prints
+  if (film) film.tick(dt); else if (wall.locks.length) {
     const k = Math.min(2, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight; if (canvas.width !== Math.round(W * k) || canvas.height !== Math.round(H * k)) { canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); }
     const l = layout(W, H), i = wall.at, src = boxed?.game ?? game ?? current, since = wall.since.has(i) ? time - wall.since.get(i) : null; arrange(l); wall.swing = wall.open.has(i) ? (since === null ? 1 : ease(since / 0.5)) : 0; wall.shake = Math.max(0, wall.shake - dt * 2.4);
     if (!game && !run && !calm && !wall.open.has(i) && (!boxed || boxed.phase === "wait")) { wall.idle += dt; if (wall.idle > 1.6) { wall.idle = 0; const q = Math.floor(Math.random() * wall.go.length); wall.go[q] += Math.random() < 0.5 ? 1 : -1; if (dialled() === wall.codes[i]) wall.go[q] += 1; } }
@@ -78,7 +79,6 @@ function tick(now) {
     if (run) proofTick(dt, l); else { padlock(x, ...l.lock, lockNow(), { pos: wall.pos, open: wall.swing, shake: Math.sin(wall.shake * 40) * wall.shake * 14, focus: wall.open.has(i) ? -1 : wall.focus }); if (since !== null) burst(x, l.lock[0], l.lock[1], l.lock[2], since); }
     if (game) gameTick(); if (boxed?.phase === "end" && boxed.party && time - boxed.party < 6) burst(x, l.mid, H * 0.36, Math.min(l.w, 600) * 0.6, (time - boxed.party) % 3);
   }
-  requestAnimationFrame(tick);
 }
 
 // ---- the proof, step by step ----
