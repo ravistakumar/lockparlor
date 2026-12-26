@@ -12,10 +12,11 @@ function mark(m) {
   if (m.text) return `<text x="${N(m.x)}" y="${N(m.y)}" font-size="${m.size}"${m.end ? ' text-anchor="end"' : ""}>${esc(m.text)}</text>`;
   return `<path d="M${m.p.map(([x, y]) => `${N(x)} ${N(y)}`).join(" L")}${m.close ? " Z" : ""}" fill="${m.f ?? "none"}"${m.c ? ` stroke="${m.c}" stroke-width="${N(m.w)}"` : ""}${m.dash ? ` stroke-dasharray="${m.dash.join(" ")}"` : ""}/>`;
 }
-export function drawing(marks, tall = TALL) {
+export function shapes(marks) {
   let out = "", inside = null; for (const m of marks) { const k = m.in ? m.in.map(N).join(" ") : null; if (k !== inside) { if (inside) out += "</svg>"; if (k) { const [x, y, w, h] = m.in.map(N); out += `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${k}">`; } inside = k; } out += mark(m); }
-  return `<svg class="art" viewBox="-1 -1 ${WIDE + 2} ${tall + 2}" stroke-linecap="round" stroke-linejoin="round">${out}${inside ? "</svg>" : ""}</svg>`;
+  return out + (inside ? "</svg>" : "");
 }
+export const drawing = (marks, tall = TALL) => `<svg class="art" viewBox="-1 -1 ${WIDE + 2} ${tall + 2}" stroke-linecap="round" stroke-linejoin="round">${shapes(marks)}</svg>`;
 export const sign = (i, cls = "sign") => `<svg class="${cls}" viewBox="-52 -52 104 104"><path d="${SIGNS[i].d}" fill="${SIGNS[i].color}" stroke="#2a1420" stroke-width="5" stroke-linejoin="round"/></svg>`;
 
 // Every paper to hide or to put in an envelope, with a number for the host.

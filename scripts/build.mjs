@@ -63,9 +63,9 @@ ${EXAMPLE}
 const front = `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>lockparlor: an escape room in your own home</title>
-<meta property="og:title" content="An escape room in your own home, proven solvable">
-<meta property="og:description" content="Ask any AI for one, print it, hide it, play it. Free, works with any chatbot.">
+<title>lockparlor: lock a message for a friend</title>
+<meta property="og:title" content="Lock a message for a friend">
+<meta property="og:description" content="Your friend solves puzzles on their phone until the lock springs open. Free, no account.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ravistakumar.github.io/lockparlor/docs/page.png">
 <meta name="twitter:card" content="summary_large_image">

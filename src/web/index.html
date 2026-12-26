@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="home" content="https://ravistakumar.github.io/lockparlor/">
-<title>lockparlor: an escape room in your own home</title>
-<meta name="description" content="Ask any AI for an escape room in your own home. This page makes the puzzles, proves that it can be won, and prints it. Free.">
-<meta property="og:title" content="An escape room in your own home, proven solvable">
-<meta property="og:description" content="Ask any AI for one, print it, hide it, play it. Free, works with any chatbot.">
+<title>lockparlor: lock a message for a friend</title>
+<meta name="description" content="Lock a message behind puzzles and send it to a friend. Or ask any AI for a whole escape room in your own home. Free.">
+<meta property="og:title" content="Lock a message for a friend">
+<meta property="og:description" content="Your friend solves puzzles on their phone until the lock springs open. Free, no account.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b1230'/%3E%3Cpath d='M10 15V11a6 6 0 0 1 12 0v4' fill='none' stroke='%23f7f0f3' stroke-width='3'/%3E%3Crect x='7' y='14' width='18' height='13' rx='3' fill='%23f0b73a'/%3E%3Cpath d='M16 17.500l1 2.200 2.400.2-1.800 1.600.5 2.400-2.100-1.300-2.100 1.300.5-2.400-1.800-1.600 2.400-.2z' fill='%235b1230'/%3E%3C/svg%3E">
 <style>/*STYLE*/</style>
@@ -15,21 +15,26 @@
 <body>
 <canvas id="stage" role="img" aria-label="A big brass padlock on a parlor wall"></canvas>
 <div id="wheels" aria-hidden="true"></div>
-<div id="words"><p id="brand"><b>lockparlor</b> Ask any AI for an escape room in your own home</p><h2 id="title"></h2><p id="line"></p></div>
+<div id="words"><p id="brand"><b>lockparlor</b></p><h2 id="title"></h2><p id="line"></p></div>
 <div id="locks" role="group" aria-label="The locks"></div>
 <form id="typing"><label for="code" id="ask"></label><div><input id="code" placeholder="type or turn" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12"><button id="try" class="gold">Try it</button></div></form>
 <p id="tip" aria-live="polite"></p>
-<div id="controls"><button id="go" class="gold"></button><button id="mine">Make yours</button><button id="sound" class="round" aria-label="Turn the sound off"></button></div>
-<nav id="shelf" aria-label="Example games"></nav>
+<button id="whole" hidden>A whole escape room at home</button>
+<div id="desk" hidden></div>
+<div id="controls"><button id="go"></button><button id="boxgo">Try it</button><button id="redo" class="round" aria-label="Start over" title="Start over" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v5h5M5.500 10a7.500 7.500 0 1 1-.6 5"/></svg></button><button id="mine" class="gold">Lock a message</button><button id="boxsend" class="gold" hidden>Send it</button><button id="done" class="gold">Next</button><button id="sound" class="round" aria-label="Turn the sound off"></button></div>
+<div id="bench" role="group" aria-label="Lock a message for a friend" hidden></div>
+<nav id="shelf" aria-label="Examples"></nav>
 <div id="bar"><span id="clock" role="timer"></span><button id="help">Hint</button><button id="pause">Pause</button></div>
 <div id="cover" hidden><div class="reader" id="card" role="dialog" aria-modal="true" aria-labelledby="cardtitle" tabindex="-1"><div id="cardart"></div><h2 id="cardtitle"></h2><div id="cardtext"></div><div class="row" id="cardrow"></div></div></div>
 <aside id="panel">
   <header>
     <h1>lockparlor</h1>
-    <p>Ask any AI for an escape room in your own home. This page makes the puzzles, proves it can be won, and prints it.</p>
+    <p>Lock a message for a friend. They solve puzzles to get it out. Or ask any AI for a whole escape room in your own home.</p>
   </header>
   <section>
-    <h2>1. What happened?</h2>
+    <h2 class="or">A whole escape room at home</h2>
+    <p class="hint first">Your AI writes the story. This page makes the puzzles, proves it can be won, and prints it.</p>
+    <h3>1. What happened?</h3>
     <div class="switch" role="radiogroup" aria-label="Start new or change this game">
       <label><input type="radio" name="mode" value="new" checked><span>A new game</span></label>
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
@@ -41,7 +46,7 @@
     <p class="hint">Free, no account. This page keeps your words on this device. Your AI sees them when you paste them there.</p>
   </section>
   <section>
-    <h2>2. Bring back the answer</h2>
+    <h3>2. Bring back the answer</h3>
     <button id="paste" data-paste>Paste the answer</button>
     <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <div id="trouble" role="alert" hidden>
@@ -50,8 +55,8 @@
       <ul></ul>
     </div>
   </section>
-  <section>
-    <h2>3. Hide it and play</h2>
+  <section id="hide">
+    <h3>3. Hide it and play</h3>
     <p id="facts" class="hint" aria-live="polite"></p>
     <button id="print" class="main">Print the game</button>
     <button id="play" class="main second">Open the lock screen</button>

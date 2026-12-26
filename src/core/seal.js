@@ -25,6 +25,10 @@ const mix = (key, bytes) => { const out = new Uint8Array(bytes.length); for (let
 export function seal(value, code, salt) { const key = stretch(code, salt), body = enc.encode(JSON.stringify(value)); return to64(join(sha256(join(key, body)).slice(0, 8), mix(key, body))); }
 export function unseal(text, code, salt) { const b = from64(text), key = stretch(code, salt), body = mix(key, b.slice(8)), tag = sha256(join(key, body)); if (!b.slice(0, 8).every((v, i) => v === tag[i])) return null; return JSON.parse(dec.decode(body)); }
 
+// Only hides something from a quick look. What it is mixed with is in the link too.
+export const veil = (value, salt) => to64(mix(sha256(enc.encode(salt)), enc.encode(JSON.stringify(value))));
+export const unveil = (text, salt) => JSON.parse(dec.decode(mix(sha256(enc.encode(salt)), from64(text))));
+
 const place = (recipe, at) => (at.inside === null ? `hidden: ${at.place}` : at.place ? `hidden: ${at.place}. The ${SIGNS[at.inside].name} envelope says so` : `in the ${SIGNS[at.inside].name} envelope`);
 // Three hints for each clue: what you need, how it works, and how it begins.
 export function hints(recipe) {

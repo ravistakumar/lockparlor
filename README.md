@@ -1,6 +1,6 @@
 # lockparlor
 
-**Ask any AI for an escape room in your own home, printed and proven solvable.**
+**Lock a message behind puzzles and send it to a friend. Or ask any AI for a whole escape room in your own home.**
 
 **[Open lockparlor](https://ravistakumar.github.io/lockparlor/)** on your phone or computer. Nothing to install, no account.
 
@@ -8,11 +8,21 @@
 
 <sub>27 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/dragon.json).</sub>
 
+## Lock a message
+
+1. Open the page and press **Lock a message**. Say who it is for, and write what is locked inside.
+2. Pick up to three puzzles: a maze, a jigsaw, things to find, a magic glass or a folded word. Add a question only your friend can answer, if you like.
+3. Press **Send it** and paste the link into a message.
+
+Your friend solves the puzzles with a finger. The wheels of the lock turn along, each lock springs open, and behind the last one is your message. There is nothing to print and nothing to install. The message travels inside the link, scrambled, and is never sent to us. It keeps out a peek, not somebody who can program, so don't lock up real secrets.
+
+## A whole escape room at home
+
 Your AI writes the story, the locks and the hiding places. lockparlor makes the puzzles, so they are always correct. Then it plays the whole game itself, from the first paper to the last lock, before you print a single page.
 
 A birthday where the dragon forgot the cake. A flat where somebody ate the cheddar. A colleague who may not leave until the plant forgives her.
 
-## Make one
+### Make one
 
 1. [Open lockparlor](https://ravistakumar.github.io/lockparlor/).
 2. Say who plays, what happened and what your home is like, then tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.

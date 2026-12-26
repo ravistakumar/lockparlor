@@ -53,7 +53,7 @@ const MAKE = {
     const mid = b - a, h2 = half - 0.5, others = [...(isNum(c.gives) ? "0123456789" : ALPHABET)]; m.unshift(box(0, a, WIDE, mid, "#fdeef2", null));
     [...c.gives].forEach((ch, i) => { const x = x0 + (i + 0.5) * cell, [p1, p2] = r.shuffle(others.filter((o) => o !== ch)); for (const p of cut(letter(p1, x, a, tall - thick), a, false)) m.push(line(p, thick, color, { in: [0, a, WIDE, h2 + 0.5] })); for (const p of cut(letter(p2, x, b, tall - thick), b, true)) m.push(line(p, thick, color, { in: [0, b - h2 - 0.5, WIDE, h2 + 0.5] })); });
     const free = mid - half * 2 - 2; if (free > 8) for (let i = 0; i < 9; i++) m.push({ thing: r.pick(["fish", "duck", "boat", "fish", "umbrella"]), x: 11 + i * 19, y: a + mid / 2, r: Math.min(8, free * 0.42), turn: r.between(-14, 14) });
-    for (const [y, t] of [[a, "A"], [b, "B"]]) { m.push(line([[0, y], [WIDE, y]], 0.8, INK, { dash: [0.1, 2] })); for (const x of [4, WIDE - 4]) m.push(area(ring(x, y, 3.4, 24), "#ffffff", INK, 0.4), ...put(t, x, y, 3.6, 0.6)); }
+    for (const [y, t] of [[a, "A"], [b, "B"]]) { m.push(line([[0, y], [WIDE, y]], 0.8, INK, { dash: [0.1, 2] })); for (const x of [4, WIDE - 4]) m.push(...[area(ring(x, y, 3.4, 24), "#ffffff", INK, 0.4), ...put(t, x, y, 3.6, 0.6)].map((k) => ({ ...k, sign: true }))); }
     return { marks: m, fold: [a, b] };
   },
   pieces(c, r, lv) {
@@ -68,36 +68,36 @@ const MAKE = {
     const tiles = mix.map((from, to) => { // tile number "from" of the picture is printed in spot "to"
       const fx = (from % cols) * w, fy = Math.floor(from / cols) * h, x = (to % cols) * (w + gap), y = Math.floor(to / cols) * (h + gap), marks = [box(x, y, w, h, "#fff7fa", null)];
       for (const a of art) for (const p of clip(a.p, [fx - a.w / 2, fy - a.w / 2, fx + w + a.w / 2, fy + h + a.w / 2])) marks.push(line(p.map(([u, v]) => [u - fx + x, v - fy + y]), a.w, a.c, { in: [x, y, w, h] }));
-      marks.push(area(ring(x + 4, y + 4, 2.7, 24), "#ffffff", INK, 0.4), area([[x + 2.5, y + 4.9], [x + 4, y + 2.1], [x + 5.5, y + 4.9]], INK, INK, 0.2), { ...box(x, y, w, h, null, INK, 0.35), dash: [2, 1.5] });
+      marks.push({ ...area(ring(x + 4, y + 4, 2.7, 24), "#ffffff", INK, 0.4), sign: true }, { ...area([[x + 2.5, y + 4.9], [x + 4, y + 2.1], [x + 5.5, y + 4.9]], INK, INK, 0.2), sign: true }, { ...box(x, y, w, h, null, INK, 0.35), dash: [2, 1.5] });
       return { x, y, w, h, marks };
     });
-    return { marks: tiles.flatMap((t) => t.marks) };
+    return { marks: tiles.flatMap((t) => t.marks), tiles: tiles.map((t, to) => ({ ...t, from: mix[to] })), cols };
   },
   maze(c, r, lv) {
-    const cols = [10, 12, 15][lv], rows = [6, 7, 9][lv], s = TALL / rows, left = (WIDE - cols * s) / 2, n = cols * rows, id = (i, j) => j * cols + i; let open, way;
+    const cols = [10, 12, 15, 6][lv], rows = [6, 7, 9, 6][lv], s = TALL / rows, left = (WIDE - cols * s) / 2, n = cols * rows, id = (i, j) => j * cols + i; let open, way;
     for (;;) { // a maze without rounds, so there is only one way from any place to any other
       open = Array.from({ length: n }, () => new Set()); const seen = new Set([0]), stack = [0];
       while (stack.length) { const k = stack.at(-1), i = k % cols, j = Math.floor(k / cols), next = r.shuffle([[1, 0], [-1, 0], [0, 1], [0, -1]]).map(([a, b]) => [i + a, j + b]).find(([a, b]) => a >= 0 && b >= 0 && a < cols && b < rows && !seen.has(id(a, b))); if (!next) { stack.pop(); continue; } const q = id(...next); open[k].add(q); open[q].add(k); seen.add(q); stack.push(q); }
       const from = id(0, Math.floor(rows / 2)), to = id(cols - 1, Math.floor(rows / 2)), back = new Map([[from, -1]]), todo = [from]; while (todo.length) { const k = todo.shift(); for (const q of open[k]) if (!back.has(q)) { back.set(q, k); todo.push(q); } }
       way = []; for (let k = to; k !== -1; k = back.get(k)) way.unshift(k); if (way.length >= Math.max(cols + 4, c.gives.length * 3 + 4) && way.length < n * 0.72) break;
     }
-    const m = [box(left, 0, cols * s, TALL, "#f4fbf6", null)], len = c.gives.length, used = new Set(way), chars = isNum(c.gives) ? "0123456789" : ALPHABET;
-    [...c.gives].forEach((ch, i) => { const at = way[Math.round(((i + 1) * (way.length - 1)) / (len + 1))]; m.push(area(ring(left + (at % cols + 0.5) * s, (Math.floor(at / cols) + 0.5) * s, s * 0.4, 28), "#ffe3ea"), ...put(ch, left + (at % cols + 0.5) * s, (Math.floor(at / cols) + 0.5) * s, s * 0.52)); });
-    const ends = r.shuffle(open.map((o, k) => k).filter((k) => !used.has(k) && open[k].size === 1)).slice(0, len + 2 + lv); for (const at of ends) m.push(area(ring(left + (at % cols + 0.5) * s, (Math.floor(at / cols) + 0.5) * s, s * 0.4, 28), "#ffe3ea"), ...put(r.pick([...chars]), left + (at % cols + 0.5) * s, (Math.floor(at / cols) + 0.5) * s, s * 0.52));
+    const m = [box(left, 0, cols * s, TALL, "#f4fbf6", null)], len = c.gives.length, used = new Set(way), signs = new Map(), chars = isNum(c.gives) ? "0123456789" : ALPHABET;
+    [...c.gives].forEach((ch, i) => { const at = way[Math.round(((i + 1) * (way.length - 1)) / (len + 1))]; signs.set(at, ch); m.push(area(ring(left + (at % cols + 0.5) * s, (Math.floor(at / cols) + 0.5) * s, s * 0.4, 28), "#ffe3ea"), ...put(ch, left + (at % cols + 0.5) * s, (Math.floor(at / cols) + 0.5) * s, s * 0.52)); });
+    const ends = r.shuffle(open.map((o, k) => k).filter((k) => !used.has(k) && open[k].size === 1)).slice(0, len + 2 + (lv % 3)); for (const at of ends) { const ch = r.pick([...chars]); signs.set(at, ch); m.push(area(ring(left + (at % cols + 0.5) * s, (Math.floor(at / cols) + 0.5) * s, s * 0.4, 28), "#ffe3ea"), ...put(ch, left + (at % cols + 0.5) * s, (Math.floor(at / cols) + 0.5) * s, s * 0.52)); }
     const wall = (x1, y1, x2, y2) => m.push(line([[left + x1 * s, y1 * s], [left + x2 * s, y2 * s]], 0.9, INK, { wall: true })), mid = Math.floor(rows / 2);
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { if (i < cols - 1 && !open[id(i, j)].has(id(i + 1, j))) wall(i + 1, j, i + 1, j + 1); if (j < rows - 1 && !open[id(i, j)].has(id(i, j + 1))) wall(i, j + 1, i + 1, j + 1); }
     wall(0, 0, cols, 0); wall(0, rows, cols, rows); for (const x of [0, cols]) { if (mid) wall(x, 0, x, mid); if (mid < rows - 1) wall(x, mid + 1, x, rows); }
     const yy = (mid + 0.5) * s, arrow = (x) => area([[x - 4, yy - 1.2], [x, yy - 1.2], [x, yy - 3.4], [x + 4.4, yy], [x, yy + 3.4], [x, yy + 1.2], [x - 4, yy + 1.2]], "#c92a58"); m.push(arrow(left - 6), arrow(left + cols * s + 6)); // the arrow shows where to go in, and where to come out
-    const [a, b] = [c.things[0] ?? "mouse", c.things[1] ?? "cheese"]; m.push({ thing: a, x: left / 2 - 1, y: yy - 12, r: 7, turn: 0 }, { thing: b, x: WIDE - left / 2 + 1, y: yy - 12, r: 7, turn: 0 });
-    return { marks: m };
+    const [a, b] = [c.things[0] ?? "mouse", c.things[1] ?? "cheese"]; const off = lv === 3 ? 9 : left / 2 + 1; m.push({ thing: a, x: left - off, y: yy - 12, r: 7, turn: 0 }, { thing: b, x: WIDE - left + off, y: yy - 12, r: 7, turn: 0 });
+    return { marks: m, view: [left - 17, cols * s + 34], maze: { left, s, cols, rows, open, way, signs } };
   },
   count(c, r, lv) {
-    const asked = [...c.things, ...r.shuffle(NAMES.filter((n) => !c.things.includes(n)))].slice(0, c.gives.length), rest = r.shuffle(NAMES.filter((n) => !asked.includes(n) && !c.things.includes(n))).slice(0, 1 + lv), all = [];
+    const asked = [...c.things, ...r.shuffle(NAMES.filter((n) => !c.things.includes(n)))].slice(0, c.gives.length), rest = r.shuffle(NAMES.filter((n) => !asked.includes(n) && !c.things.includes(n))).slice(0, 1 + (lv % 3)), all = [];
     [...c.gives].forEach((d, i) => { for (let k = 0; k < Number(d); k++) all.push(asked[i]); }); for (const n of rest) for (let k = 0; k < 2 + r.upTo(3); k++) all.push(n); while (all.length < 12) all.push(rest[0]);
-    const high = 64; let cols = 1; while (Math.ceil(all.length / cols) * (WIDE / cols) > high) cols++; const rows = Math.ceil(all.length / cols), cw = WIDE / cols, ch = high / rows, size = Math.min(cw, ch) * 0.4, spots = r.shuffle(Array.from({ length: cols * rows }, (_, i) => i)).slice(0, all.length), m = [box(0, 0, WIDE, high + 1, "#fdf3f6", null)];
+    const high = 64, W = lv === 3 ? 122 : WIDE; let cols = 1; while (Math.ceil(all.length / cols) * (W / cols) > high * (lv === 3 ? 1.2 : 1)) cols++; const rows = Math.ceil(all.length / cols), cw = W / cols, ch = high / rows, size = Math.min(cw, ch) * 0.4, spots = r.shuffle(Array.from({ length: cols * rows }, (_, i) => i)).slice(0, all.length), m = [box(0, 0, W, high + 1, "#fdf3f6", null)];
     all.forEach((thing, i) => { const s = spots[i], jx = Math.max(0, cw / 2 - size * 1.12), jy = Math.max(0, ch / 2 - size * 1.12); m.push({ thing, x: ((s % cols) + 0.5) * cw + r.between(-jx, jx), y: (Math.floor(s / cols) + 0.5) * ch + r.between(-jy, jy), r: size, turn: r.between(-22, 22) }); });
-    const step = Math.min(34, WIDE / asked.length), x0 = WIDE / 2 - (step * asked.length) / 2; asked.forEach((thing, i) => { const x = x0 + (i + 0.5) * step; m.push({ thing, x: x - 7.5, y: 76, r: 6.4, turn: 0, asked: true }, line([[x + 0.5, 75], [x + 3.5, 75]], 0.7), line([[x + 0.5, 77.2], [x + 3.5, 77.2]], 0.7), box(x + 5, 70.5, 9, 11, "#ffffff", INK, 0.6)); });
-    return { marks: m };
+    const step = Math.min(34, W / asked.length), x0 = W / 2 - (step * asked.length) / 2; asked.forEach((thing, i) => { const x = x0 + (i + 0.5) * step; m.push({ thing, x: x - 7.5, y: 76, r: 6.4, turn: 0, asked: true }, line([[x + 0.5, 75], [x + 3.5, 75]], 0.7), line([[x + 0.5, 77.2], [x + 3.5, 77.2]], 0.7), box(x + 5, 70.5, 9, 11, "#ffffff", INK, 0.6)); });
+    return { marks: m, view: [0, W], asked, boxes: asked.map((_, i) => x0 + (i + 0.5) * step + 9.5) };
   },
   window(c, r, lv) {
     const n = [5, 6, 7][lv], s = TALL / n, len = c.gives.length, spot = (k) => [k % n, Math.floor(k / n)], turns = [([x, y]) => [n - 1 - y, x], ([x, y]) => [n - 1 - x, n - 1 - y], ([x, y]) => [y, n - 1 - x], ([x, y]) => [n - 1 - x, y], ([x, y]) => [x, n - 1 - y], ([x, y]) => [y, x], ([x, y]) => [n - 1 - y, n - 1 - x]];
@@ -142,3 +142,5 @@ export function makePuzzles(recipe) {
   const lv = level(recipe.age), key = seeded(`${recipe.name}|signs`).shuffle(PIG.map((_, i) => i));
   return recipe.clues.map((c, i) => { const r = seeded(`${recipe.name}|${i}|${c.kind}|${c.gives}|${c.says}|${recipe.age}`); return { kind: c.kind, title: KINDS[c.kind].title, ...MAKE[c.kind](c, r, lv, key) }; });
 }
+// One puzzle by itself for a locked message, with big parts for a finger. "words" decides how it is mixed.
+export const onePuzzle = (kind, gives, words) => MAKE[kind]({ gives, says: "", things: [], lock: 0 }, seeded(words), kind === "maze" || kind === "count" ? 3 : 0, null);
